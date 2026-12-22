@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cosmos: #050811;
+  --color-surface: #0b111e;
+  --color-accent: #d4a259;
+  --color-accent-bright: #e6bc78;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-cosmos: #050811;
+  --bg-panel: rgba(9, 14, 26, 0.9);
+  --bg-panel-solid: #090e1a;
+  --border-hairline: rgba(148, 163, 184, 0.18);
+  --border-accent: rgba(212, 162, 89, 0.55);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-gold: #d4a259;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-cosmos);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision observatory range slider */
+input[type="range"].orrery-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 24px;
+}
+
+input[type="range"].orrery-slider:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input[type="range"].orrery-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+}
+
+input[type="range"].orrery-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 2px solid var(--accent-gold);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+input[type="range"].orrery-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #fff8ea;
+}
+
+input[type="range"].orrery-slider::-moz-range-track {
+  height: 2px;
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+}
+
+input[type="range"].orrery-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 2px solid var(--accent-gold);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Thin scrollbar for telemetry card on short viewports */
+.orrery-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.orrery-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.orrery-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-transition {
+    transition-duration: 0.01ms !important;
+  }
+}
